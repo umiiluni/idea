@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AutomatizAR — Cruz del Eje</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0e0e0e;
+    --white: #f5f2eb;
+    --cream: #ede9df;
+    --accent: #c8f03e;
+    --accent2: #ff6b35;
+    --muted: #6b6860;
+    --card-bg: #161614;
+    --border: rgba(245,242,235,0.1);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(200,240,62,0.12) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(200,240,62,0.3);
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 40px;
+    width: fit-content;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.7); }
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(52px, 8vw, 100px);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin-bottom: 32px;
+  }
+
+  .hero h1 .highlight {
+    color: var(--accent);
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    font-weight: 300;
+    color: rgba(245,242,235,0.65);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 50px;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .hero-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .hero-stat .num {
+    font-family: 'Syne', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .hero-stat .label {
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    left: 60px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .scroll-hint::after {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--muted);
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 100px 60px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+  }
+
+  .section-intro {
+    font-size: 17px;
+    color: rgba(245,242,235,0.6);
+    max-width: 600px;
+    line-height: 1.75;
+    margin-bottom: 60px;
+  }
+
+  /* ── MARKET ANALYSIS ── */
+  .market-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-bottom: 60px;
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .market-cell {
+    background: var(--card-bg);
+    padding: 32px 28px;
+    transition: background 0.25s;
+  }
+
+  .market-cell:hover { background: #1e1e1c; }
+
+  .market-cell .icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .market-cell h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--white);
+  }
+
+  .market-cell p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .market-cell .big-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  /* ── COMPETITION BAR ── */
+  .comp-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .comp-label {
+    font-size: 14px;
+    width: 180px;
+    flex-shrink: 0;
+    color: rgba(245,242,235,0.7);
+  }
+
+  .comp-bar-wrap {
+    flex: 1;
+    background: rgba(245,242,235,0.08);
+    border-radius: 4px;
+    height: 8px;
+    overflow: hidden;
+  }
+
+  .comp-bar {
+    height: 100%;
+    border-radius: 4px;
+    animation: barGrow 1.2s ease-out forwards;
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+
+  @keyframes barGrow {
+    to { transform: scaleX(1); }
+  }
+
+  .comp-val {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    width: 40px;
+    text-align: right;
+  }
+
+  /* ── OPPORTUNITY CALLOUT ── */
+  .opp-box {
+    background: var(--accent);
+    color: var(--black);
+    border-radius: 16px;
+    padding: 40px 48px;
+    margin: 60px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .opp-box::after {
+    content: 'OPORTUNIDAD';
+    position: absolute;
+    right: 40px; top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Syne', sans-serif;
+    font-size: 80px;
+    font-weight: 800;
+    opacity: 0.1;
+    letter-spacing: -0.04em;
+    pointer-events: none;
+  }
+
+  .opp-box h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 12px;
+  }
+
+  .opp-box p {
+    font-size: 16px;
+    opacity: 0.75;
+    max-width: 560px;
+  }
+
+  /* ── CLIENTS TIMELINE ── */
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px; top: 12px; bottom: 12px;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .tl-item {
+    position: relative;
+    margin-bottom: 48px;
+  }
+
+  .tl-dot {
+    position: absolute;
+    left: -28px; top: 6px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    background: var(--black);
+  }
+
+  .tl-dot.filled {
+    background: var(--accent);
+  }
+
+  .tl-phase {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .tl-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .tl-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-bottom: 16px;
+  }
+
+  .tl-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag {
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    color: rgba(245,242,235,0.55);
+  }
+
+  .tag.hot {
+    border-color: rgba(255,107,53,0.4);
+    color: var(--accent2);
+    background: rgba(255,107,53,0.08);
+  }
+
+  /* ── PLANS ── */
+  .plans-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 48px;
+  }
+
+  .plan-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 36px 28px;
+    position: relative;
+    transition: transform 0.25s, border-color 0.25s;
+    cursor: default;
+  }
+
+  .plan-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(200,240,62,0.25);
+  }
+
+  .plan-card.featured {
+    border-color: var(--accent);
+    background: #141412;
+  }
+
+  .plan-card.featured::before {
+    content: 'MÁS VENDIDO';
+    position: absolute;
+    top: -12px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent);
+    color: var(--black);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    padding: 4px 16px;
+    border-radius: 100px;
+  }
+
+  .plan-tier {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .plan-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+
+  .plan-tagline {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 28px;
+    line-height: 1.5;
+  }
+
+  .plan-price-block {
+    background: rgba(245,242,235,0.04);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 28px;
+  }
+
+  .plan-price-block .label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .plan-price-block .amount {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .plan-price-block .monthly {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-top: 12px;
+  }
+
+  .plan-price-block .monthly-label {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .plan-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 24px 0;
+  }
+
+  .plan-features {
+    list-style: none;
+    margin-bottom: 28px;
+  }
+
+  .plan-features li {
+    font-size: 14px;
+    color: rgba(245,242,235,0.7);
+    padding: 7px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.45;
+  }
+
+  .plan-features li::before {
+    content: '→';
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 1px;
+    font-size: 13px;
+  }
+
+  .plan-example {
+    background: rgba(200,240,62,0.06);
+    border: 1px solid rgba(200,240,62,0.15);
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 20px;
+  }
+
+  .plan-example .ex-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+
+  .plan-example p {
+    font-size: 13px;
+    color: rgba(245,242,235,0.6);
+    line-height: 1.55;
+    font-style: italic;
+  }
+
+  /* ── AUTOMATION FLOWS ── */
+  .flows-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .flow-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    transition: border-color 0.25s;
+  }
+
+  .flow-card:hover { border-color: rgba(200,240,62,0.2); }
+
+  .flow-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    background: rgba(200,240,62,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin-bottom: 16px;
+  }
+
+  .flow-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .flow-card p {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-bottom: 16px;
+  }
+
+  .flow-steps {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .flow-step {
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: rgba(245,242,235,0.06);
+    color: rgba(245,242,235,0.5);
+  }
+
+  /* ── INCOME PROJECTION ── */
+  .projection-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 8px;
+    margin-top: 40px;
+  }
+
+  .projection-table thead th {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 0 20px 16px;
+    text-align: left;
+  }
+
+  .projection-table tbody tr {
+    background: var(--card-bg);
+    transition: background 0.2s;
+  }
+
+  .projection-table tbody tr:hover { background: #1e1e1c; }
+
+  .projection-table tbody td {
+    padding: 18px 20px;
+    font-size: 14px;
+    color: rgba(245,242,235,0.7);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .projection-table tbody td:first-child {
+    border-radius: 10px 0 0 10px;
+    border-left: 1px solid var(--border);
+    font-weight: 500;
+    color: var(--white);
+  }
+
+  .projection-table tbody td:last-child {
+    border-radius: 0 10px 10px 0;
+    border-right: 1px solid var(--border);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--accent);
+  }
+
+  /* ── FOOTER CTA ── */
+  .cta-section {
+    background: var(--accent);
+    color: var(--black);
+    margin: 0;
+    padding: 100px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(0,0,0,0.03) 40px,
+      rgba(0,0,0,0.03) 41px
+    );
+  }
+
+  .cta-section h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 800;
+    line-height: 1.05;
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  .cta-section p {
+    font-size: 18px;
+    opacity: 0.65;
+    max-width: 500px;
+    margin: 0 auto 40px;
+    position: relative;
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 16px 36px;
+    border-radius: 100px;
+    text-decoration: none;
+    position: relative;
+    transition: transform 0.2s;
+  }
+
+  .cta-btn:hover { transform: scale(1.03); }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(14,14,14,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links a:hover { color: var(--white); }
+
+  /* ── SEPARATORS ── */
+  .full-divider {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 780px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero, section { padding: 80px 24px 60px; }
+    .plans-grid, .market-grid { grid-template-columns: 1fr; }
+    .flows-grid { grid-template-columns: 1fr; }
+    .market-grid { display: flex; flex-direction: column; }
+    .cta-section { padding: 80px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Automatiz<span>AR</span></a>
+  <ul class="nav-links">
+    <li><a href="#mercado">Mercado</a></li>
+    <li><a href="#clientes">Clientes</a></li>
+    <li><a href="#planes">Planes</a></li>
+    <li><a href="#automatizaciones">Flujos</a></li>
+    <li><a href="#proyeccion">Ingresos</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="max-width:100%;padding-top:140px;">
+  <div class="hero-tag">Cruz del Eje · Córdoba · Argentina</div>
+  <h1>
+    Menos papel.<br>
+    <span class="highlight">Más plata.</span>
+  </h1>
+  <p class="hero-sub">
+    Automatizamos los negocios de Cruz del Eje para que dejen de perder pedidos, tiempo y clientes. Sin sistemas complicados. Sin papeles. Sin WhatsApps manuales.
+  </p>
+  <div class="hero-meta">
+    <div class="hero-stat">
+      <span class="num">95%</span>
+      <span class="label">negocios sin digitalizar</span>
+    </div>
+    <div class="hero-stat">
+      <span class="num">0</span>
+      <span class="label">competidores locales</span>
+    </div>
+    <div class="hero-stat">
+      <span class="num">3</span>
+      <span class="label">clientes reales ya</span>
+    </div>
+  </div>
+  <div class="scroll-hint">Scrolleá para ver el plan</div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- ANÁLISIS DE MERCADO -->
+<section id="mercado" style="max-width:100%;background:var(--black);">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-label">Análisis de Mercado</div>
+    <h2>Cruz del Eje tiene un problema.<br>Nosotros somos la solución.</h2>
+    <p class="section-intro">El 95% de los comercios locales opera con papel, WhatsApp manual y sin ningún sistema. No es ignorancia, es que nadie les ofreció algo que funcione. Hasta ahora.</p>
+
+    <div class="market-grid">
+      <div class="market-cell">
+        <div class="big-num">+600</div>
+        <h3>Comercios activos</h3>
+        <p>Estimación de negocios formales en Cruz del Eje y alrededores inmediatos. Cada uno es un cliente potencial.</p>
+      </div>
+      <div class="market-cell">
+        <div class="big-num">0</div>
+        <h3>Competencia directa</h3>
+        <p>No existe ninguna empresa local que ofrezca automatización de negocios. El mercado está libre. Primero que llega, primero que gana.</p>
+      </div>
+      <div class="market-cell">
+        <div class="big-num">3x</div>
+        <h3>Dolor real y urgente</h3>
+        <p>Los dueños ya perdieron pedidos, clientes y plata por falta de organización. No hay que convencerlos de que tienen un problema.</p>
+      </div>
+      <div class="market-cell">
+        <span class="icon">📱</span>
+        <h3>WhatsApp como caos</h3>
+        <p>Todos los negocios usan WhatsApp, pero nadie tiene sistema. Los mensajes se pierden, los pedidos se confunden, el dueño se vuelve loco.</p>
+      </div>
+      <div class="market-cell">
+        <span class="icon">📦</span>
+        <h3>Stock en papeles</h3>
+        <p>La mayoría controla el stock a mano o de cabeza. Rotiserías, ferreterías, dietéticas: todos se quedan sin mercadería sin aviso previo.</p>
+      </div>
+      <div class="market-cell">
+        <span class="icon">💸</span>
+        <h3>Plata que se va sola</h3>
+        <p>Un pedido perdido, una entrega equivocada, un cliente que no vuelve. Las pérdidas por desorganización son reales y cuantificables.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:60px;">
+      <p style="font-size:14px;color:var(--muted);margin-bottom:24px;letter-spacing:0.05em;text-transform:uppercase;font-weight:500;">Nivel de digitalización por rubro</p>
+
+      <div class="comp-row reveal">
+        <span class="comp-label">Rotiserías / Fiambrerías</span>
+        <div class="comp-bar-wrap"><div class="comp-bar" style="width:8%;background:#c8f03e;animation-delay:0.1s"></div></div>
+        <span class="comp-val" style="color:#c8f03e">8%</span>
+      </div>
+      <div class="comp-row reveal">
+        <span class="comp-label">Ferreterías</span>
+        <div class="comp-bar-wrap"><div class="comp-bar" style="width:12%;background:#c8f03e;animation-delay:0.2s"></div></div>
+        <span class="comp-val" style="color:#c8f03e">12%</span>
+      </div>
+      <div class="comp-row reveal">
+        <span class="comp-label">Dietéticas</span>
+        <div class="comp-bar-wrap"><div class="comp-bar" style="width:10%;background:#c8f03e;animation-delay:0.3s"></div></div>
+        <span class="comp-val" style="color:#c8f03e">10%</span>
+      </div>
+      <div class="comp-row reveal">
+        <span class="comp-label">Veterinarias</span>
+        <div class="comp-bar-wrap"><div class="comp-bar" style="width:22%;background:#ff6b35;animation-delay:0.4s"></div></div>
+        <span class="comp-val" style="color:#ff6b35">22%</span>
+      </div>
+      <div class="comp-row reveal">
+        <span class="comp-label">Peluquerías</span>
+        <div class="comp-bar-wrap"><div class="comp-bar" style="width:18%;background:#ff6b35;animation-delay:0.5s"></div></div>
+        <span class="comp-val" style="color:#ff6b35">18%</span>
+      </div>
+      <div class="comp-row reveal">
+        <span class="comp-label">Farmacias independ.</span>
+        <div class="comp-bar-wrap"><div class="comp-bar" style="width:35%;background:rgba(245,242,235,0.3);animation-delay:0.6s"></div></div>
+        <span class="comp-val">35%</span>
+      </div>
+    </div>
+
+    <div class="opp-box reveal">
+      <h3>¿Qué significa todo esto para nosotros?</h3>
+      <p>Los negocios con menor digitalización son los más fáciles de vender porque el dolor es más visible y la solución más impactante. Una rotisería que pasa de papel y WhatsApp a un sistema automático ve el cambio de inmediato. Y ese caso de éxito nos consigue el próximo cliente.</p>
+    </div>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- CLIENTES IDEALES -->
+<section id="clientes" style="max-width:100%;">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-label">Estrategia de Clientes</div>
+    <h2>A quién atacar primero.<br>Y en qué orden.</h2>
+    <p class="section-intro">No todos los clientes son iguales. Algunos pagan rápido, otros muestran resultados rápido. Hay que saber cuál es cuál y construir en el orden correcto.</p>
+
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-dot filled"></div>
+        <div class="tl-phase">Fase 1 · Meses 1 a 3</div>
+        <div class="tl-title">Victorias rápidas y casos reales</div>
+        <div class="tl-desc">Negocios con alto volumen de pedidos por WhatsApp y stock físico. Son los más fáciles de convencer porque el dolor es obvio. El objetivo no es sólo cobrar: es tener 3 casos de éxito documentados para mostrar.</div>
+        <div class="tl-tags">
+          <span class="tag hot">🔥 Rotiserías</span>
+          <span class="tag hot">🔥 Dietéticas</span>
+          <span class="tag hot">🔥 Fiambrerías</span>
+          <span class="tag">Ferreterías chicas</span>
+          <span class="tag">Distribuidoras</span>
+          <span class="tag">Almacenes</span>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-dot filled"></div>
+        <div class="tl-phase">Fase 2 · Meses 4 a 6</div>
+        <div class="tl-title">Subir el ticket promedio</div>
+        <div class="tl-desc">Con casos reales en mano, subimos a negocios que gestionan turnos + stock + clientes. Pagan mejor y valoran más la organización porque perdieron clientes por el desorden. Son la base del Plan Pro.</div>
+        <div class="tl-tags">
+          <span class="tag hot">🔥 Veterinarias</span>
+          <span class="tag hot">🔥 Peluquerías / Barberías</span>
+          <span class="tag">Gimnasios</span>
+          <span class="tag">Talleres mecánicos</span>
+          <span class="tag">Kioscos mayoristas</span>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-phase">Fase 3 · Mes 7 en adelante</div>
+        <div class="tl-title">Salir del pueblo y escalar</div>
+        <div class="tl-desc">Con sistemas estandarizados, expandimos a Villa del Totoral, Deán Funes, La Falda y resto del noroeste cordobés. El mismo template que usamos en Cruz del Eje sirve en cualquier pueblo similar de Argentina.</div>
+        <div class="tl-tags">
+          <span class="tag">Pueblos del NW cordobés</span>
+          <span class="tag">Online (interior del país)</span>
+          <span class="tag">Municipios y pymes con subsidios</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- PLANES -->
+<section id="planes" style="max-width:100%;background:#0a0a0a;">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-label">Nuestros Servicios</div>
+    <h2>Tres planes.<br>Un solo objetivo: que ganen plata.</h2>
+    <p class="section-intro">No vendemos tecnología. Vendemos el problema resuelto. Cada plan está diseñado para un tipo de negocio y un nivel de dolor específico.</p>
+
+    <div class="plans-grid">
+
+      <!-- PLAN STARTER -->
+      <div class="plan-card reveal">
+        <div class="plan-tier">Plan 01</div>
+        <div class="plan-name">Starter</div>
+        <div class="plan-tagline">Para el negocio que empieza a ordenarse. Rápido de implementar, resultados inmediatos.</div>
+
+        <div class="plan-price-block">
+          <div class="label">Implementación</div>
+          <div class="amount">$80.000 – $120.000</div>
+          <div class="monthly">$15.000 – $25.000<span class="monthly-label"> / mes</span></div>
+        </div>
+
+        <ul class="plan-features">
+          <li>Formulario de pedidos por WhatsApp automatizado</li>
+          <li>Hoja Google Sheets como base de datos simple</li>
+          <li>Notificación automática al dueño cuando entra un pedido</li>
+          <li>Confirmación automática al cliente</li>
+          <li>Onboarding incluido (capacitación en 1 hora)</li>
+        </ul>
+
+        <div class="plan-divider"></div>
+
+        <div class="plan-example">
+          <div class="ex-label">Ejemplo real</div>
+          <p>La Rotisería "El Encuentro" recibe 40 pedidos por día por WhatsApp. Con Starter, cada pedido llega automático a una planilla, el dueño recibe una notificación y el cliente recibe confirmación. Tiempo ahorrado: 2 horas diarias.</p>
+        </div>
+      </div>
+
+      <!-- PLAN PRO -->
+      <div class="plan-card featured reveal">
+        <div class="plan-tier">Plan 02</div>
+        <div class="plan-name">Pro</div>
+        <div class="plan-tagline">Para el negocio con volumen. Control total, menos errores, más clientes que vuelven.</div>
+
+        <div class="plan-price-block">
+          <div class="label">Implementación</div>
+          <div class="amount">$200.000 – $350.000</div>
+          <div class="monthly">$35.000 – $55.000<span class="monthly-label"> / mes</span></div>
+        </div>
+
+        <ul class="plan-features">
+          <li>Todo lo del Plan Starter</li>
+          <li>Control de stock con alertas automáticas de reposición</li>
+          <li>CRM simple: seguimiento de clientes frecuentes</li>
+          <li>Recordatorios automáticos por WhatsApp ("tu pedido está listo")</li>
+          <li>Reporte semanal automático al dueño</li>
+          <li>Dashboard visual en tiempo real</li>
+        </ul>
+
+        <div class="plan-divider"></div>
+
+        <div class="plan-example">
+          <div class="ex-label">Ejemplo real</div>
+          <p>La Dietética "Naturalmente" tiene 200 productos y se quedaba sin stock sin aviso. Con Pro, cuando un producto baja de 5 unidades el sistema manda automáticamente un WhatsApp al dueño. Nunca más pedidos perdidos por falta de mercadería.</p>
+        </div>
+      </div>
+
+      <!-- PLAN TOTAL -->
+      <div class="plan-card reveal">
+        <div class="plan-tier">Plan 03</div>
+        <div class="plan-name">Total</div>
+        <div class="plan-tagline">Para el negocio que quiere crecer en serio. Sistema completo, integrado y escalable.</div>
+
+        <div class="plan-price-block">
+          <div class="label">Implementación</div>
+          <div class="amount">$400.000 – $700.000</div>
+          <div class="monthly">$70.000 – $100.000<span class="monthly-label"> / mes</span></div>
+        </div>
+
+        <ul class="plan-features">
+          <li>Todo lo del Plan Pro</li>
+          <li>Integración con MercadoPago o facturación</li>
+          <li>Panel de control visual personalizado</li>
+          <li>Modificaciones menores incluidas cada mes</li>
+          <li>Soporte prioritario (respuesta en 2 horas)</li>
+          <li>Análisis mensual de performance del negocio</li>
+        </ul>
+
+        <div class="plan-divider"></div>
+
+        <div class="plan-example">
+          <div class="ex-label">Ejemplo real</div>
+          <p>La Veterinaria "Animal Life" gestiona turnos, stock de medicamentos y seguimiento de pacientes. Con Total, todo está integrado: el turno se agendó solo, el stock de vacunas se actualizó y el dueño recibe un resumen semanal sin hacer nada.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- FLUJOS DE AUTOMATIZACIÓN -->
+<section id="automatizaciones" style="max-width:100%;">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-label">Qué automatizamos concretamente</div>
+    <h2>Flujos reales.<br>Problemas reales resueltos.</h2>
+    <p class="section-intro">Estas son las automatizaciones que construimos con n8n, Google Sheets y WhatsApp Business. Cada una resuelve un dolor específico que los negocios de Cruz del Eje tienen hoy.</p>
+
+    <div class="flows-grid">
+
+      <div class="flow-card reveal">
+        <div class="flow-icon">📩</div>
+        <h3>Pedidos por WhatsApp automáticos</h3>
+        <p>El cliente manda un mensaje, el sistema lo registra en una planilla, notifica al dueño y confirma al cliente. Sin que el dueño toque nada.</p>
+        <div class="flow-steps">
+          <span class="flow-step">WhatsApp in</span>
+          <span class="flow-step">→ n8n</span>
+          <span class="flow-step">→ Google Sheets</span>
+          <span class="flow-step">→ WhatsApp out</span>
+        </div>
+      </div>
+
+      <div class="flow-card reveal">
+        <div class="flow-icon">📦</div>
+        <h3>Alerta de stock bajo</h3>
+        <p>Cuando un producto baja del mínimo configurado, el sistema manda un WhatsApp automático con el producto y la cantidad. El dueño lo ve en el celular sin revisar nada manualmente.</p>
+        <div class="flow-steps">
+          <span class="flow-step">Sheets trigger</span>
+          <span class="flow-step">→ n8n check</span>
+          <span class="flow-step">→ WhatsApp alerta</span>
+        </div>
+      </div>
+
+      <div class="flow-card reveal">
+        <div class="flow-icon">📅</div>
+        <h3>Turnos y recordatorios</h3>
+        <p>El cliente reserva un turno por un link o WhatsApp. El sistema lo guarda, manda confirmación y 2 horas antes del turno manda un recordatorio automático. Cero ausencias.</p>
+        <div class="flow-steps">
+          <span class="flow-step">Formulario</span>
+          <span class="flow-step">→ Sheets</span>
+          <span class="flow-step">→ Recordatorio WA</span>
+        </div>
+      </div>
+
+      <div class="flow-card reveal">
+        <div class="flow-icon">📊</div>
+        <h3>Reporte semanal automático</h3>
+        <p>Cada lunes a las 8am el dueño recibe un resumen: pedidos de la semana, productos más vendidos, clientes nuevos y alertas. Sin que nadie haga nada.</p>
+        <div class="flow-steps">
+          <span class="flow-step">Cron n8n</span>
+          <span class="flow-step">→ Sheets data</span>
+          <span class="flow-step">→ WhatsApp / Email</span>
+        </div>
+      </div>
+
+      <div class="flow-card reveal">
+        <div class="flow-icon">🤝</div>
+        <h3>Follow-up automático de clientes</h3>
+        <p>Si un cliente habitual no compró en 15 días, el sistema manda un mensaje automático personalizado. "Hola Marta, ¿querés repetir tu pedido de la semana pasada?"</p>
+        <div class="flow-steps">
+          <span class="flow-step">Check inactividad</span>
+          <span class="flow-step">→ Filtro CRM</span>
+          <span class="flow-step">→ WA personalizado</span>
+        </div>
+      </div>
+
+      <div class="flow-card reveal">
+        <div class="flow-icon">💳</div>
+        <h3>Pago y facturación integrada</h3>
+        <p>El cliente paga por MercadoPago, el sistema registra el pago automáticamente, actualiza el stock y emite el comprobante. Sin intervención manual en ningún paso.</p>
+        <div class="flow-steps">
+          <span class="flow-step">MercadoPago webhook</span>
+          <span class="flow-step">→ n8n</span>
+          <span class="flow-step">→ Sheets + Comprobante</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- PROYECCIÓN DE INGRESOS -->
+<section id="proyeccion" style="max-width:100%;background:#0a0a0a;">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-label">Proyección de Ingresos</div>
+    <h2>Cuánto podemos ganar.<br>Y cuándo.</h2>
+    <p class="section-intro">El negocio real no son las implementaciones. Son los ingresos mensuales recurrentes. Cada cliente que suma es plata que llega sola todos los meses, sin hacer nada nuevo.</p>
+
+    <table class="projection-table reveal">
+      <thead>
+        <tr>
+          <th>Etapa</th>
+          <th>Clientes Starter</th>
+          <th>Clientes Pro</th>
+          <th>Clientes Total</th>
+          <th>Recurrente / mes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Mes 3</td>
+          <td>3 clientes</td>
+          <td>—</td>
+          <td>—</td>
+          <td>$45.000 – $75.000</td>
+        </tr>
+        <tr>
+          <td>Mes 6</td>
+          <td>5 clientes</td>
+          <td>2 clientes</td>
+          <td>—</td>
+          <td>$145.000 – $235.000</td>
+        </tr>
+        <tr>
+          <td>Mes 9</td>
+          <td>6 clientes</td>
+          <td>4 clientes</td>
+          <td>1 cliente</td>
+          <td>$300.000 – $500.000</td>
+        </tr>
+        <tr>
+          <td>Mes 12</td>
+          <td>8 clientes</td>
+          <td>5 clientes</td>
+          <td>2 clientes</td>
+          <td>$490.000 – $815.000</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px;">
+      <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:24px;" class="reveal">
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.12em;color:var(--muted);margin-bottom:8px;">Regla de oro</div>
+        <div style="font-family:'Syne',sans-serif;font-size:17px;font-weight:700;line-height:1.3;color:var(--white);">Nunca implementar sin mantenimiento mensual</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:8px;">El mantenimiento es el ingreso predecible. La implementación es un bono.</div>
+      </div>
+      <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:24px;" class="reveal">
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.12em;color:var(--muted);margin-bottom:8px;">Ventaja clave</div>
+        <div style="font-family:'Syne',sans-serif;font-size:17px;font-weight:700;line-height:1.3;color:var(--white);">Templates = el mismo sistema en 30 minutos</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:8px;">Una vez armado el sistema para una rotisería, el siguiente lo instala en 30 min.</div>
+      </div>
+      <div style="background:rgba(200,240,62,0.06);border:1px solid rgba(200,240,62,0.2);border-radius:14px;padding:24px;" class="reveal">
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.12em;color:var(--accent);margin-bottom:8px;">Proyección 12 meses</div>
+        <div style="font-family:'Syne',sans-serif;font-size:38px;font-weight:800;line-height:1;color:var(--accent);">+$800k</div>
+        <div style="font-size:13px;color:rgba(200,240,62,0.6);margin-top:8px;">ARS mensuales recurrentes con 15 clientes activos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- PROPUESTA DE VALOR SIMPLE -->
+<section style="max-width:100%;">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-label">Cómo lo explicamos</div>
+    <h2>El discurso que cierra ventas.<br>Sin hablar de tecnología.</h2>
+    <p class="section-intro">A un dueño de negocio no le importa n8n, ni Google Sheets, ni APIs. Le importa no perder más pedidos y no tener que estar pegado al celular todo el día.</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;" class="reveal">
+      <div style="background:rgba(255,107,53,0.08);border:1px solid rgba(255,107,53,0.2);border-radius:16px;padding:32px;">
+        <div style="font-size:12px;text-transform:uppercase;letter-spacing:0.15em;color:var(--accent2);margin-bottom:16px;font-weight:500;">❌ Lo que NO decimos</div>
+        <ul style="list-style:none;">
+          <li style="padding:8px 0;border-bottom:1px solid rgba(255,107,53,0.1);font-size:14px;color:rgba(245,242,235,0.5);">"Te armamos un workflow con n8n"</li>
+          <li style="padding:8px 0;border-bottom:1px solid rgba(255,107,53,0.1);font-size:14px;color:rgba(245,242,235,0.5);">"Hacemos automatizaciones con APIs"</li>
+          <li style="padding:8px 0;border-bottom:1px solid rgba(255,107,53,0.1);font-size:14px;color:rgba(245,242,235,0.5);">"Integramos webhooks de WhatsApp Business"</li>
+          <li style="padding:8px 0;font-size:14px;color:rgba(245,242,235,0.5);">"Desarrollamos un sistema de gestión"</li>
+        </ul>
+      </div>
+      <div style="background:rgba(200,240,62,0.06);border:1px solid rgba(200,240,62,0.2);border-radius:16px;padding:32px;">
+        <div style="font-size:12px;text-transform:uppercase;letter-spacing:0.15em;color:var(--accent);margin-bottom:16px;font-weight:500;">✓ Lo que SÍ decimos</div>
+        <ul style="list-style:none;">
+          <li style="padding:8px 0;border-bottom:1px solid rgba(200,240,62,0.1);font-size:14px;color:rgba(245,242,235,0.75);">"Los pedidos llegan solos a una planilla"</li>
+          <li style="padding:8px 0;border-bottom:1px solid rgba(200,240,62,0.1);font-size:14px;color:rgba(245,242,235,0.75);">"El stock se actualiza solo y te avisa cuando falta"</li>
+          <li style="padding:8px 0;border-bottom:1px solid rgba(200,240,62,0.1);font-size:14px;color:rgba(245,242,235,0.75);">"Tus clientes reciben confirmación automática"</li>
+          <li style="padding:8px 0;font-size:14px;color:rgba(245,242,235,0.75);">"Vos te ocupás del negocio, no del teléfono"</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:40px;margin-top:24px;" class="reveal">
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.15em;color:var(--accent);margin-bottom:16px;font-weight:500;">El cierre más potente: la demo en vivo</div>
+      <p style="font-size:17px;color:rgba(245,242,235,0.8);line-height:1.7;max-width:700px;">Llegamos al negocio, en 10 minutos les mostramos cómo llega un pedido automático al celular. <strong style="color:var(--white);font-weight:500;">Eso vale más que cualquier presentación</strong>. Ver el mensaje aparecer en su propio WhatsApp es lo que cierra la venta.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<div class="cta-section">
+  <h2>El mercado está libre.<br>El momento es ahora.</h2>
+  <p>Cruz del Eje necesita esto y no existe nadie más ofreciéndolo. Cada semana que pasa sin arrancar es una semana de ventaja que le regalamos al primero que aparezca.</p>
+  <a class="cta-btn" href="#planes">Ver los planes →</a>
+</div>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Animate bars when visible
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.comp-bar').forEach(bar => {
+          bar.style.animation = 'none';
+          bar.offsetHeight;
+          bar.style.animation = '';
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('.comp-row').forEach(row => barObserver.observe(row));
+</script>
+
+</body>
+</html>
